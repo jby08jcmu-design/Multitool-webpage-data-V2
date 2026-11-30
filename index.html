@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MultiTool .html</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="bgMusic" src="PHONE3001.mp3" loop preload="auto"></audio>
+<div class="app">
+  <div class="titlebar main"><span class="tb-title"><img class="tb-ico" src="img/navaja.png" alt=""> MultiTool .html</span><span class="tb-btns"><b>_</b><b>□</b><b>×</b></span></div>
+
+  <div class="stage">
+
+    <!-- ================= INICIO ================= -->
+    <section class="screen active" id="screen-home">
+      <div class="home">
+        <img class="deco-fotos" src="img/fotos.jpg" alt="">
+        <img class="deco-crack" src="img/grieta.png" alt="">
+        <div class="deco-xp"><div class="xp-btns"><b>_</b><b>×</b></div><img src="img/xp.jpg" alt=""></div>
+        <img class="deco-nyan" src="img/nyan.png" alt="">
+
+        <div class="w98 win-welcome">
+          <div class="titlebar"><span class="tb-title">Bienvenida.exe</span><span class="tb-btns"><b>_</b><b>□</b><b>×</b></span></div>
+          <div class="toolstrip"></div>
+          <div class="tabs"><span class="tab on">Saludo.txt</span><span class="tab"></span></div>
+          <div class="pane text">Bienvenido a MultiTool! La herramienta con múltiples herramientas al alcance de tu navegador ^_^</div>
+          <div class="hscroll"><i>◀</i><u></u><i>▶</i></div>
+          <div class="status"><span></span><span class="grip"></span></div>
+        </div>
+
+        <div class="w98 win-tools">
+          <div class="titlebar"><span class="tb-title">Herramientas.exe</span><span class="tb-btns"><b>_</b><b>□</b><b>×</b></span></div>
+          <div class="toolstrip"></div>
+          <div class="tabs"><span class="tab on">Seleccionador-Menu</span><span class="tab"></span></div>
+          <ul class="pane menu">
+            <li><button onclick="showTool('password')"><span class="ico"><img src="img/ico-matrix.png" alt=""></span><span>Generador - lector<br>&nbsp;&nbsp;de Contraseñas</span></button></li>
+            <li><button onclick="showTool('color')"><span class="ico"><img src="img/ico-color.png" alt=""></span><span>Selector de Color</span></button></li>
+            <li><button onclick="showTool('qr')"><span class="ico"><img src="img/ico-qr.png" alt=""></span><span>QR scaner - generador</span></button></li>
+            <li><button onclick="showTool('units')"><span class="ico"><img src="img/ico-units.png" alt=""></span><span>conversor de unidades</span></button></li>
+          </ul>
+          <div class="hscroll"><i>◀</i><u></u><i>▶</i></div>
+          <div class="status"><span></span><span class="grip"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QR ================= -->
+    <section class="screen" id="screen-qr">
+      <img class="ring-deco tl" src="img/anillo.png" alt="">
+      <img class="crack-deco bl" src="img/grieta.png" alt="">
+      <button class="home-btn" onclick="goHome()" title="Inicio"><img src="img/casa.png" alt="Inicio"></button>
+      <div class="qr-page">
+        <div class="label-box wide">QR scaner &nbsp;&nbsp;&nbsp; &lt;&lt;&lt; sube tu QR &gt;&gt;&gt;</div>
+        <div class="qr-read">
+          <label class="photo-btn" for="qrFile"><img src="img/camara.png" alt=""><small>importar<br>fotografía</small></label>
+          <input type="file" id="qrFile" accept="image/*" hidden onchange="readQR()">
+          <div class="salmon-box" id="qrReadResult">Texto en el QR escaneado...</div>
+        </div>
+        <div class="label-box wide">QR generator &nbsp;&nbsp; &lt;&lt;&lt; coloca tu texto &gt;&gt;&gt;</div>
+        <div class="qr-gen">
+          <textarea id="qrText" class="salmon-input" placeholder="Escribe aquí el texto o enlace..."></textarea>
+          <div class="qr-col">
+            <button class="px-btn" onclick="generateQR()">Generar QR</button>
+            <div class="qr-preview" id="qrOutput"><span>Tu QR aparecerá aquí</span></div>
+            <button class="px-btn" onclick="downloadQR()">Descargar QR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLORES ================= -->
+    <section class="screen" id="screen-color">
+      <button class="home-btn" onclick="goHome()" title="Inicio"><img src="img/casa.png" alt="Inicio"></button>
+      <div class="label-box title">Selector de colores web</div>
+
+      <div class="colors-wrap">
+        <div class="noob-pal"><img class="n" src="img/noob.png" alt=""><img class="p" src="img/paleta.png" alt=""></div>
+        <div class="cdialog">
+          <div class="cd-title"><span>Colores</span><span class="cd-x">×</span></div>
+          <div class="cd-body">
+            <div class="cd-left">
+              <div class="cd-top">
+                <div class="sw-stack"><div class="sw-fg" id="swFg"></div><div class="sw-bg"></div></div>
+                <input id="idInput" class="id-input" placeholder="Id..." spellcheck="false" oninput="fromId()">
+              </div>
+              <div class="wheel-box"><canvas id="wheel" width="250" height="250"></canvas><span class="mark" id="wheelMark"></span></div>
+              <div class="palette" id="palette"></div>
+            </div>
+            <div class="cd-right">
+              <div class="grp">RGB</div>
+              <div class="srow"><label>R:</label><input type="range" id="sR" min="0" max="255" oninput="fromRGBsliders()"><input type="number" id="nR" min="0" max="255" oninput="fromRGBnums()"></div>
+              <div class="srow"><label>V:</label><input type="range" id="sG" min="0" max="255" oninput="fromRGBsliders()"><input type="number" id="nG" min="0" max="255" oninput="fromRGBnums()"></div>
+              <div class="srow"><label>A:</label><input type="range" id="sB" min="0" max="255" oninput="fromRGBsliders()"><input type="number" id="nB" min="0" max="255" oninput="fromRGBnums()"></div>
+              <div class="srow hex"><label>Hex.:</label><input id="hexValue" maxlength="7" spellcheck="false" oninput="updateFromHex()"></div>
+              <div class="grp">MSV (HSV)</div>
+              <div class="srow"><label>M:</label><input type="range" id="sH" min="0" max="360" oninput="fromHSVsliders()"><input type="number" id="nH" min="0" max="360" oninput="fromHSVnums()"></div>
+              <div class="srow"><label>S:</label><input type="range" id="sS" min="0" max="100" oninput="fromHSVsliders()"><input type="number" id="nS" min="0" max="100" oninput="fromHSVnums()"></div>
+              <div class="srow"><label>V:</label><input type="range" id="sV" min="0" max="100" oninput="fromHSVsliders()"><input type="number" id="nV" min="0" max="100" oninput="fromHSVnums()"></div>
+              <div class="grp">Opacidad (canal alfa)</div>
+              <div class="srow"><input type="range" id="sA" min="0" max="255" value="255" oninput="fromAlpha()"><input type="number" id="nA" min="0" max="255" value="255" oninput="fromAlphaNum()"></div>
+              <div class="cd-actions">
+                <button class="cd-btn" onclick="copyValue('hexValue')">Copiar HEX</button>
+                <button class="cd-btn" onclick="copyCss()">Copiar RGB</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTRASEÑAS ================= -->
+    <section class="screen" id="screen-password">
+      <button class="home-btn" onclick="goHome()" title="Inicio"><img src="img/casa.png" alt="Inicio"></button>
+      <div class="label-box title">Generador-Analizador de contraseñas</div>
+
+      <div class="pass-stage">
+        <div class="octa outer"><div class="octa inner" id="binary"></div></div>
+        <div class="pass-ui">
+          <div class="pbtns">
+            <button class="blue-btn" onclick="generatePassword()">Generar contraseña</button>
+            <button class="blue-btn" onclick="analyzePassword()">Analizar contraseña</button>
+          </div>
+          <input id="passwordInput" class="salmon-input one" placeholder="Text..." autocomplete="off">
+          <div class="popts">
+            <label>Longitud <b id="lengthLabel">16</b> <input type="range" id="passLength" min="8" max="40" value="16" oninput="lengthLabel.textContent=this.value"></label>
+            <label><input type="checkbox" id="includeNumbers" checked> números</label>
+            <label><input type="checkbox" id="includeSymbols" checked> símbolos</label>
+            <label><input type="checkbox" id="showPass" onchange="passwordInput.type=this.checked?'text':'password'"> ver</label>
+            <button class="blue-btn sm" onclick="copyValue('passwordInput')">Copiar</button>
+          </div>
+          <div class="strength"><span id="strengthBar"></span></div>
+          <div class="presult" id="passwordResult">El análisis aparecerá aquí.</div>
+        </div>
+        <div class="robot-wrap">
+          <div class="bubble">Hey, thats a nice password dude</div>
+          <img src="img/robot.png" alt="">
+        </div>
+      </div>
+
+      <div class="warn">
+        <img class="warn-ico" src="img/alerta.png" alt="">
+        Recordatorio de que esta pagina web no guarda ni registra nada de lo que utilices o subas aqui ya que todo se mantiene privado para el usuario y tenemos restringido acceder a los mas minimos datos personales de quienes usan el sitio para cosas personales o privadas.
+      </div>
+    </section>
+
+    <!-- ================= UNIDADES ================= -->
+    <section class="screen" id="screen-units">
+      <button class="home-btn" onclick="goHome()" title="Inicio"><img src="img/casa.png" alt="Inicio"></button>
+      <div class="label-box title">Conversor de unidades metricas</div>
+
+      <div class="units">
+        <div class="u-top">
+          <input type="number" id="unitValue" value="1" step="any" placeholder="..." oninput="convertUnits()">
+          <div class="arrow"></div>
+          <div class="u-eq" id="unitEquation">...</div>
+        </div>
+        <div class="u-main">
+          <div class="ulist" id="fromList"></div>
+          <div class="ucenter">
+            <div class="u-result" id="unitResult">resultado...</div>
+            <img class="u-img" src="img/obrero.jpg" alt="">
+          </div>
+          <div class="ulist" id="toList"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
